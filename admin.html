@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Admin - StoreCraft</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --primary:#7055e8;
+  --dark:#171525;
+  --muted:#858292;
+  --border:#eeedf2;
+  --bg:#f7f7fb;
+  --white:#fff;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  min-height:100vh;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+.layout{display:flex;min-height:100vh}
+
+.sidebar{
+  width:250px;
+  background:white;
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1.3px;
+  padding:0 12px;
+  margin-bottom:35px;
+}
+
+.logo span{color:var(--primary)}
+
+.admin-label{
+  margin:0 12px 12px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:9px;
+  margin-bottom:5px;
+  color:#777487;
+  font-size:13px;
+  font-weight:600;
+  border:0;
+  background:transparent;
+  width:100%;
+  text-align:left;
+}
+
+.nav i{width:18px;height:18px}
+
+.nav.active{
+  background:#f0ecff;
+  color:var(--primary);
+}
+
+.nav:hover{background:#f6f4fc}
+
+.sidebar-bottom{
+  margin-top:auto;
+  border-top:1px solid var(--border);
+  padding-top:15px;
+}
+
+.admin-profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+}
+
+.avatar{
+  width:36px;height:36px;
+  background:#eee9ff;
+  color:var(--primary);
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-weight:800;
+}
+
+.profile-info strong{font-size:12px}
+.profile-info small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+.main{
+  margin-left:250px;
+  width:calc(100% - 250px);
+  padding:30px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:30px;
+}
+
+.topbar h1{
+  font-size:23px;
+  letter-spacing:-.7px;
+}
+
+.topbar p{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.top-actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.status{
+  padding:8px 12px;
+  background:#e9f8ef;
+  color:#21834c;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.menu-btn{
+  display:none;
+  border:1px solid var(--border);
+  background:white;
+  padding:9px;
+  border-radius:8px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:22px;
+}
+
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+}
+
+.stat-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.stat-icon{
+  width:38px;height:38px;
+  background:#f0ecff;
+  color:var(--primary);
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+}
+
+.stat-card h2{
+  font-size:28px;
+  margin-top:18px;
+}
+
+.stat-card p{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.section-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+  margin-bottom:20px;
+}
+
+.card-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.card-title h3{font-size:14px}
+.card-title span{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.empty{
+  text-align:center;
+  padding:35px 10px;
+}
+
+.empty-icon{
+  width:50px;height:50px;
+  background:#f4f1ff;
+  color:var(--primary);
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 15px;
+}
+
+.empty h4{font-size:13px}
+.empty p{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:7px;
+  line-height:1.6;
+}
+
+.quick-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.quick{
+  padding:15px;
+  background:#faf9fe;
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-align:left;
+  color:var(--dark);
+}
+
+.quick i{
+  color:var(--primary);
+  display:block;
+  margin-bottom:12px;
+}
+
+.quick strong{font-size:12px}
+.quick small{
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.table-wrap{overflow-x:auto}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:450px;
+}
+
+th,td{
+  text-align:left;
+  padding:13px 10px;
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+}
+
+th{color:var(--muted);font-weight:600}
+
+.page{display:none}
+.page.active{display:block}
+
+.mobile-overlay{
+  display:none;
+}
+
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .section-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:650px){
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.25s;
+    box-shadow:none;
+  }
+
+  .sidebar.open{
+    transform:translateX(0);
+    box-shadow:0 0 30px #17152522;
+  }
+
+  .mobile-overlay.show{
+    display:block;
+    position:fixed;
+    inset:0;
+    background:#17152566;
+    z-index:9;
+  }
+
+  .main{
+    margin:0;
+    width:100%;
+    padding:20px 15px;
+  }
+
+  .topbar{gap:12px}
+  .topbar h1{font-size:20px}
+  .menu-btn{display:block}
+  .status{font-size:9px;padding:7px}
+  .stats{gap:10px}
+  .card{padding:15px}
+  .stat-card h2{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">store<span>craft.</span></div>
+
+  <div class="admin-label">MAIN MENU</div>
+
+  <button class="nav active" onclick="showPage('dashboard',this)">
+    <i data-lucide="layout-dashboard"></i> Dashboard
+  </button>
+
+  <button class="nav" onclick="showPage('stores',this)">
+    <i data-lucide="store"></i> Manajemen Toko
+  </button>
+
+  <button class="nav" onclick="showPage('users',this)">
+    <i data-lucide="users"></i> Manajemen Pengguna
+  </button>
+
+  <button class="nav" onclick="showPage('products',this)">
+    <i data-lucide="package"></i> Manajemen Produk
+  </button>
+
+  <button class="nav" onclick="showPage('orders',this)">
+    <i data-lucide="shopping-cart"></i> Manajemen Pesanan
+  </button>
+
+  <div class="admin-label" style="margin-top:25px">SYSTEM</div>
+
+  <button class="nav" onclick="showPage('settings',this)">
+    <i data-lucide="settings"></i> Pengaturan Platform
+  </button>
+
+  <div class="sidebar-bottom">
+    <div class="admin-profile">
+      <div class="avatar">A</div>
+      <div class="profile-info">
+        <strong>Super Admin</strong>
+        <small>Pemilik StoreCraft</small>
+      </div>
+    </div>
+  </div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="menu-btn" onclick="toggleMenu()">
+      <i data-lucide="menu"></i>
+    </button>
+    <div>
+      <h1>Dashboard Overview</h1>
+      <p>Selamat datang di pusat kendali StoreCraft.</p>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <div class="status">● Platform Preview</div>
+  </div>
+</header>
+
+<section class="page active" id="dashboard">
+
+  <div class="stats">
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <span>Total Toko</span>
+        <div class="stat-icon"><i data-lucide="store"></i></div>
+      </div>
+      <h2>0</h2>
+      <p>Toko terdaftar</p>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <span>Total Pengguna</span>
+        <div class="stat-icon"><i data-lucide="users"></i></div>
+      </div>
+      <h2>0</h2>
+      <p>Akun terdaftar</p>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <span>Total Produk</span>
+        <div class="stat-icon"><i data-lucide="package"></i></div>
+      </div>
+      <h2>0</h2>
+      <p>Produk seluruh toko</p>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <span>Total Pesanan</span>
+        <div class="stat-icon"><i data-lucide="shopping-bag"></i></div>
+      </div>
+      <h2>0</h2>
+      <p>Pesanan seluruh toko</p>
+    </div>
+
+  </div>
+
+  <div class="section-grid">
+
+    <div class="card">
+      <div class="card-title">
+        <h3>Aktivitas Platform</h3>
+        <span>Ringkasan</span>
+      </div>
+
+      <div class="empty">
+        <div class="empty-icon">
+          <i data-lucide="chart-no-axes-combined"></i>
+        </div>
+        <h4>Belum ada aktivitas</h4>
+        <p>Aktivitas toko dan pengguna akan muncul<br>setelah sistem database terhubung.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <h3>Akses Cepat</h3>
+      </div>
+
+      <div class="quick-actions">
+
+        <button class="quick" onclick="showPageById('stores')">
+          <i data-lucide="store"></i>
+          <strong>Kelola Toko</strong>
+          <small>Lihat semua toko</small>
+        </button>
+
+        <button class="quick" onclick="showPageById('users')">
+          <i data-lucide="users"></i>
+          <strong>Pengguna</strong>
+          <small>Kelola akun</small>
+        </button>
+
+        <button class="quick" onclick="showPageById('products')">
+          <i data-lucide="package"></i>
+          <strong>Produk</strong>
+          <small>Data produk</small>
+        </button>
+
+        <button class="quick" onclick="showPageById('settings')">
+          <i data-lucide="settings"></i>
+          <strong>Pengaturan</strong>
+          <small>Konfigurasi sistem</small>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <h3>Toko Terbaru</h3>
+      <span>Semua toko</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nama Toko</th>
+            <th>Pemilik</th>
+            <th>Status</th>
+            <th>Tanggal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="4" style="text-align:center;color:#858292;padding:25px">
+              Belum ada toko terdaftar.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<section class="page" id="stores">
+  <div class="card">
+    <div class="card-title">
+      <h3>Manajemen Toko</h3>
+      <span>Seluruh toko platform</span>
+    </div>
+    <div class="empty">
+      <div class="empty-icon"><i data-lucide="store"></i></div>
+      <h4>Belum ada toko</h4>
+      <p>Daftar toko pengguna akan tampil di sini setelah database aktif.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="users">
+  <div class="card">
+    <div class="card-title">
+      <h3>Manajemen Pengguna</h3>
+      <span>Seluruh akun pengguna</span>
+    </div>
+    <div class="empty">
+      <div class="empty-icon"><i data-lucide="users"></i></div>
+      <h4>Belum ada pengguna</h4>
+      <p>Data pengguna akan ditampilkan di sini setelah sistem akun terhubung.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="products">
+  <div class="card">
+    <div class="card-title">
+      <h3>Manajemen Produk</h3>
+      <span>Semua produk toko</span>
+    </div>
+    <div class="empty">
+      <div class="empty-icon"><i data-lucide="package"></i></div>
+      <h4>Belum ada produk</h4>
+      <p>Produk dari seluruh toko akan dikelola melalui halaman ini.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="orders">
+  <div class="card">
+    <div class="card-title">
+      <h3>Manajemen Pesanan</h3>
+      <span>Seluruh transaksi</span>
+    </div>
+    <div class="empty">
+      <div class="empty-icon"><i data-lucide="shopping-cart"></i></div>
+      <h4>Belum ada pesanan</h4>
+      <p>Data pesanan seluruh toko akan muncul setelah sistem transaksi aktif.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <div class="card">
+    <div class="card-title">
+      <h3>Pengaturan Platform</h3>
+      <span>Konfigurasi StoreCraft</span>
+    </div>
+
+    <div style="padding:10px 0">
+      <h4 style="font-size:13px;margin-bottom:8px">Identitas Platform</h4>
+      <p style="font-size:12px;color:#858292;line-height:1.8">
+        Nama platform: StoreCraft<br>
+        Model URL toko: Subfolder<br>
+        Sistem pembayaran: Manual<br>
+        Jenis usaha: Semua jenis usaha<br>
+        Pengelola platform: Super Admin
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function showPage(id,button){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav').forEach(n=>{
+    n.classList.remove('active');
+  });
+
+  if(button) button.classList.add('active');
+
+  const titles={
+    dashboard:'Dashboard Overview',
+    stores:'Manajemen Toko',
+    users:'Manajemen Pengguna',
+    products:'Manajemen Produk',
+    orders:'Manajemen Pesanan',
+    settings:'Pengaturan Platform'
+  };
+
+  document.querySelector('.topbar h1').textContent=titles[id];
+
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+
+  lucide.createIcons();
+}
+
+function showPageById(id){
+  const buttons=document.querySelectorAll('.nav');
+  const index={
+    dashboard:0,
+    stores:1,
+    users:2,
+    products:3,
+    orders:4,
+    settings:5
+  };
+
+  showPage(id,buttons[index[id]]);
+}
+
+lucide.createIcons();
+</script>
+
+</body>
+</html>
