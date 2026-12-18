@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk - StoreCraft</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f7f6fb;
+      color: #171525;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      padding: 40px;
+      border-radius: 17px;
+      border: 1px solid #ebe9f1;
+      box-shadow: 0 15px 50px rgba(30,20,70,.06);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -1.3px;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .logo span {
+      color: #7055e8;
+    }
+
+    h1 {
+      font-size: 27px;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: #858292;
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid #e5e3ed;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #7055e8;
+      box-shadow: 0 0 0 3px #7055e81a;
+    }
+
+    .forgot {
+      display: block;
+      text-align: right;
+      color: #7055e8;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 9px;
+    }
+
+    button {
+      width: 100%;
+      height: 49px;
+      border: none;
+      border-radius: 8px;
+      background: #7055e8;
+      color: white;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #5c43d1;
+    }
+
+    .bottom {
+      text-align: center;
+      font-size: 13px;
+      color: #858292;
+      margin-top: 25px;
+    }
+
+    .bottom a {
+      color: #7055e8;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #858292;
+      text-decoration: none;
+    }
+
+    @media(max-width:480px) {
+      .login-container {
+        padding: 30px 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-container">
+
+    <div class="logo">store<span>craft.</span></div>
+
+    <h1>Selamat Datang</h1>
+
+    <p class="subtitle">
+      Masuk ke akun StoreCraft untuk mengelola tokomu.
+    </p>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="email">Alamat Email</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="nama@email.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Masukkan password"
+          autocomplete="current-password"
+          required
+        >
+        <a href="#" class="forgot">Lupa password?</a>
+      </div>
+
+      <button type="submit">Masuk ke Dashboard →</button>
+
+    </form>
+
+    <p class="bottom">
+      Belum memiliki akun?
+      <a href="register.html">Daftar Sekarang</a>
+    </p>
+
+    <a href="index.html" class="back">
+      ← Kembali ke halaman utama
+    </a>
+
+  </main>
+
+  <script>
+    document.getElementById("loginForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Sistem login akan diaktifkan pada tahap Firebase.");
+      });
+  </script>
+
+</body>
+</html>
