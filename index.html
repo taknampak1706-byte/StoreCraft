@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="StoreCraft - Platform untuk membangun dan mengelola toko online sendiri.">
+
+  <title>StoreCraft - Build Your Online Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #7055e8;
+      --dark: #171525;
+      --muted: #777587;
+      --light: #f7f7fb;
+      --border: #eae9f0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,.96);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1.3px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #686777;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--primary);
+      box-shadow: 0 5px 15px rgba(112,85,232,.18);
+    }
+
+    .btn-primary:hover {
+      background: #5c43d1;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: white;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 95px 0 85px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, #f0edff 0%, transparent 65%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 30px;
+      background: #f0edff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.12;
+      letter-spacing: -2.8px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 22px auto 30px;
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: #92909f;
+      margin-top: 18px;
+    }
+
+    /* DASHBOARD PREVIEW */
+
+    .preview {
+      padding: 0 0 85px;
+      background: linear-gradient(#fff, #f8f7fc);
+    }
+
+    .preview-frame {
+      max-width: 950px;
+      margin: auto;
+      border: 1px solid #e6e3ef;
+      border-radius: 16px;
+      padding: 10px;
+      background: white;
+      box-shadow: 0 25px 70px rgba(38,28,80,.12);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 10px 15px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #dedce6;
+    }
+
+    .browser-address {
+      background: #f5f4f8;
+      border-radius: 5px;
+      text-align: center;
+      padding: 5px;
+      margin-left: 12px;
+      flex: 1;
+      font-size: 10px;
+      color: #9996a5;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 175px 1fr;
+      min-height: 320px;
+      border: 1px solid #eeedf2;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .side {
+      background: #faf9fc;
+      padding: 20px 12px;
+      border-right: 1px solid #eeedf2;
+    }
+
+    .side-logo {
+      font-weight: 800;
+      margin-bottom: 25px;
+      font-size: 15px;
+    }
+
+    .side-item {
+      padding: 10px;
+      border-radius: 6px;
+      color: #777487;
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+
+    .side-item.active {
+      background: #eeeaff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .dash-main {
+      padding: 22px;
+      background: #fff;
+    }
+
+    .dash-main h3 {
+      font-size: 19px;
+      margin-bottom: 4px;
+    }
+
+    .dash-sub {
+      font-size: 11px;
+      color: #9693a1;
+      margin-bottom: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      border: 1px solid #eeeef2;
+      padding: 14px;
+      border-radius: 8px;
+    }
+
+    .stat small {
+      display: block;
+      color: #8c8999;
+      font-size: 10px;
+    }
+
+    .stat strong {
+      font-size: 19px;
+      display: block;
+      margin-top: 7px;
+    }
+
+    .dash-products {
+      margin-top: 18px;
+      border: 1px solid #eeeef2;
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    .dash-products h4 {
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .product-line {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #f0eff3;
+      padding: 10px 0;
+      font-size: 10px;
+      color: #777487;
+    }
+
+    /* FEATURES */
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      letter-spacing: -1.2px;
+      line-height: 1.2;
+    }
+
+    .section-heading p {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      padding: 27px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: white;
+    }
+
+    .feature-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      background: #f0edff;
+      color: var(--primary);
+      border-radius: 10px;
+      font-size: 21px;
+      margin-bottom: 19px;
+    }
+
+    .feature h3 {
+      font-size: 16px;
+      margin-bottom: 9px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* CTA */
+
+    .cta {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 70px 20px;
+      border-radius: 18px;
+      margin-bottom: 80px;
+    }
+
+    .cta h2 {
+      font-size: clamp(27px, 4vw, 40px);
+      letter-spacing: -1px;
+    }
+
+    .cta p {
+      color: #b8b5c5;
+      margin: 14px auto 25px;
+      max-width: 500px;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: #888595;
+      font-size: 12px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 700px) {
+      nav {
+        min-height: 68px;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-actions {
+        gap: 10px;
+      }
+
+      .nav-actions .btn {
+        padding: 9px 12px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 75px 0 65px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.7px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .dashboard {
+        grid-template-columns: 95px 1fr;
+        min-height: 270px;
+      }
+
+      .side {
+        padding: 13px 7px;
+      }
+
+      .side-logo {
+        font-size: 11px;
+      }
+
+      .side-item {
+        font-size: 9px;
+        padding: 8px 5px;
+      }
+
+      .dash-main {
+        padding: 12px;
+      }
+
+      .dash-main h3 {
+        font-size: 15px;
+      }
+
+      .stats {
+        gap: 5px;
+      }
+
+      .stat {
+        padding: 8px 5px;
+      }
+
+      .stat small {
+        font-size: 8px;
+      }
+
+      .stat strong {
+        font-size: 12px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .cta {
+        margin-bottom: 55px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">store<span>craft.</span></a>
+
+        <div class="nav-links">
+          <a href="#features">Fitur</a>
+          <a href="#about">Tentang</a>
+          <a href="#contact">Kontak</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="login.html">Masuk</a>
+          <a href="register.html" class="btn btn-primary">Mulai Sekarang</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container">
+
+        <span class="eyebrow">YOUR BUSINESS STARTS HERE</span>
+
+        <h1>
+          Bangun Toko Online.
+          <span>Mulai Bisnismu.</span>
+        </h1>
+
+        <p>
+          Kelola produk, atur pesanan, dan kembangkan
+          bisnismu melalui satu platform toko online
+          yang sederhana dan profesional.
+        </p>
+
+        <div class="hero-actions">
+          <a href="register.html" class="btn btn-primary">
+            Buat Toko Gratis →
+          </a>
+
+          <a href="#features" class="btn btn-outline">
+            Pelajari Fitur
+          </a>
+        </div>
+
+        <div class="hero-note">
+          Satu platform. Banyak peluang bisnis.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DASHBOARD PREVIEW -->
+
+    <section class="preview">
+      <div class="container">
+
+        <div class="preview-frame">
+
+          <div class="browser-bar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <div class="browser-address">
+              dashboard.storecraft.com
+            </div>
+          </div>
+
+          <div class="dashboard">
+
+            <aside class="side">
+              <div class="side-logo">storecraft.</div>
+              <div class="side-item active">▦ Overview</div>
+              <div class="side-item">▣ Produk</div>
+              <div class="side-item">▤ Pesanan</div>
+              <div class="side-item">◉ Pembayaran</div>
+              <div class="side-item">⚙ Pengaturan</div>
+            </aside>
+
+            <div class="dash-main">
+              <h3>Dashboard</h3>
+              <p class="dash-sub">Ringkasan aktivitas toko Anda.</p>
+
+              <div class="stats">
+                <div class="stat">
+                  <small>Total Penjualan</small>
+                  <strong>Rp 0</strong>
+                </div>
+                <div class="stat">
+                  <small>Pesanan</small>
+                  <strong>0</strong>
+                </div>
+                <div class="stat">
+                  <small>Produk</small>
+                  <strong>0</strong>
+                </div>
+              </div>
+
+              <div class="dash-products">
+                <h4>Aktivitas Terbaru</h4>
+                <div class="product-line">
+                  <span>Belum ada aktivitas</span>
+                  <span>--</span>
+                </div>
+                <div class="product-line">
+                  <span>Mulai tambahkan produk</span>
+                  <span>→</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="section" id="features">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">PLATFORM FEATURES</span>
+          <h2>Semua yang dibutuhkan untuk mengelola toko.</h2>
+          <p>
+            Kelola kebutuhan bisnis online melalui
+            satu dashboard yang praktis.
+          </p>
+        </div>
+
+        <div class="features">
+
+          <article class="feature">
+            <div class="feature-icon">▣</div>
+            <h3>Manajemen Produk</h3>
+            <p>
+              Tambahkan produk, foto, harga, kategori,
+              dan stok dengan mudah.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">▤</div>
+            <h3>Manajemen Pesanan</h3>
+            <p>
+              Pantau pesanan pelanggan dan kelola
+              proses transaksi toko.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">◈</div>
+            <h3>Pembayaran Manual</h3>
+            <p>
+              Atur informasi pembayaran dan
+              verifikasi transaksi pelanggan.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">◎</div>
+            <h3>Profil Toko</h3>
+            <p>
+              Tampilkan nama, logo, deskripsi,
+              dan identitas bisnis.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">⌘</div>
+            <h3>Dashboard Praktis</h3>
+            <p>
+              Kelola aktivitas toko melalui
+              satu halaman pengelolaan.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">↗</div>
+            <h3>Link Toko Sendiri</h3>
+            <p>
+              Bagikan alamat toko online
+              kepada pelanggan dengan mudah.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="container" id="contact">
+      <div class="cta">
+        <h2>Mulai Bangun Bisnismu.</h2>
+        <p>
+          Buat toko online dan kelola produkmu
+          melalui satu platform.
+        </p>
+        <a href="register.html" class="btn btn-primary">
+          Buat Toko Sekarang →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <span>© 2026 StoreCraft. All rights reserved.</span>
+        <span>Your Business. Your Store. One Platform.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
